@@ -1,0 +1,33 @@
+# FLIPMANIA-like 102 x 51.4 mm, 10 books per A4, landscape + portrait (top-bound) books
+format = "flipmania"
+pages = 48
+duplex = true
+output = "out/test_flipmania"
+number_start = 2
+
+[cover]
+front = "assets/cover.png"
+front_label = "vol.{n}"
+front_label_box = [452, 482, 595, 526]
+front_shift = -2
+back = "assets/colophon.png"
+back_label = "チューリングパターン・パラパラブック vol.{n}"
+back_label_box = [490, 344, 979, 378]
+back_label_align = "right"
+back_label_font = "gothic-bold"
+back_shift = 2
+
+[[books]]
+count = 4
+front = "C:/_wk/Dropbox/_project/turing/claude_video/clips/01.mp4"
+back = "C:/_wk/Dropbox/_project/turing/claude_video/clips/10.mp4"
+
+[[books]]
+count = 3
+front = { source = "C:/_wk/Dropbox/_project/turing/claude_video/clips/04.mp4", frame_mode = "uniform" }
+back = "C:/_wk/Dropbox/_project/turing/claude_video/clips/07.mp4"
+
+[[books]]
+count = 3
+front = { source = "assets/portrait_test.mp4", orientation = "portrait" }
+back = { source = "assets/portrait_test.mp4", name = "portrait_back", start = 2.0, orientation = "portrait" }
