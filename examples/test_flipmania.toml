@@ -1,4 +1,6 @@
-# FLIPMANIA-like 102 x 51.4 mm, 10 books per A4, landscape + portrait (top-bound) books
+# FLIPMANIA-like 102 x 50.2 mm, 10 books per A4, landscape + portrait (top-bound) books
+# uses only the sample video in assets/, so it runs right after cloning:
+#   python flipbook.py examples/test_flipmania.toml
 format = "flipmania"
 pages = 48
 duplex = true
@@ -17,16 +19,19 @@ back_label_align = "right"
 back_label_font = "gothic-bold"
 back_shift = 2
 
+# landscape (left-bound) books: cut a wide strip out of the portrait video
 [[books]]
 count = 4
-front = "C:/_wk/Dropbox/_project/turing/claude_video/clips/01.mp4"
-back = "C:/_wk/Dropbox/_project/turing/claude_video/clips/10.mp4"
+front = { source = "assets/portrait_test.mp4", name = "wide_center", fit = "cover", focus = [0.5, 0.5] }
+back = { source = "assets/portrait_test.mp4", name = "wide_top", fit = "cover", focus = [0.5, 0.2], frame_mode = "uniform" }
 
+# landscape books with the whole frame fitted in (white margins on both sides)
 [[books]]
 count = 3
-front = { source = "C:/_wk/Dropbox/_project/turing/claude_video/clips/04.mp4", frame_mode = "uniform" }
-back = "C:/_wk/Dropbox/_project/turing/claude_video/clips/07.mp4"
+front = { source = "assets/portrait_test.mp4", name = "wide_contain", fit = "contain" }
+back = { source = "assets/portrait_test.mp4", name = "wide_second_half", start = 4.0 }
 
+# portrait (top-bound) books
 [[books]]
 count = 3
 front = { source = "assets/portrait_test.mp4", orientation = "portrait" }
